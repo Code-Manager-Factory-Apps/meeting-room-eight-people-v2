@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#182326" />
+    <meta name="description" content="An interactive 3D tour of the SELISE meeting room." />
+    <title>Meeting Room — SELISE</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23182326'/%3E%3Crect x='7' y='7' width='8' height='8' rx='2' fill='%23d7ad77'/%3E%3Crect x='17' y='7' width='8' height='8' rx='2' fill='%23d7ad77' opacity='.58'/%3E%3Crect x='7' y='17' width='8' height='8' rx='2' fill='%23d7ad77' opacity='.58'/%3E%3Crect x='17' y='17' width='8' height='8' rx='2' fill='%23d7ad77'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {"imports":{"three":"./assets/vendor/three.module.js","three/addons/":"./assets/vendor/"}}
+    </script>
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <main id="app" aria-label="Interactive meeting room tour">
+      <div id="canvas-host" aria-label="Interactive 3D meeting room"></div>
+      <header id="hud-header">
+        <a class="brand" href="#" aria-label="SELISE meeting room">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="brand-copy"><strong>SELISE</strong><small>SPACES / 01</small></span>
+        </a>
+        <div class="room-title"><span class="eyebrow">COLLABORATION SPACE</span><h1>Meeting room</h1></div>
+        <div class="header-meta"><span class="status-dot" aria-hidden="true"></span><span>3D TOUR</span><span class="meta-rule"></span><span>01</span></div>
+      </header>
+      <section class="view-card" aria-live="polite" aria-atomic="true"><span class="eyebrow">CURRENT VIEW</span><strong id="view-title">Overview</strong><span id="view-caption">A considered space for good ideas.</span></section>
+      <nav id="preset-bar" aria-label="Camera views">
+        <span class="preset-label">EXPLORE</span>
+        <div class="preset-scroll">
+          <button type="button" data-preset="photo" class="is-active" aria-pressed="true"><span>01</span>Overview</button>
+          <button type="button" data-preset="entrance" aria-pressed="false"><span>02</span>Entrance</button>
+          <button type="button" data-preset="window" aria-pressed="false"><span>03</span>Window</button>
+          <button type="button" data-preset="side" aria-pressed="false"><span>04</span>Side</button>
+          <button type="button" data-preset="rear" aria-pressed="false"><span>05</span>Rear</button>
+          <button type="button" data-preset="people" aria-pressed="false"><span>06</span>People</button>
+          <button type="button" data-preset="top" aria-pressed="false"><span>07</span>Plan</button>
+        </div>
+        <div class="view-actions">
+          <button id="btn-orbit" type="button" aria-pressed="false" title="Start auto orbit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 8A8.4 8.4 0 0 0 5.4 5.5L3.5 7.4M3.5 3.8v3.7h3.7M3.8 16a8.4 8.4 0 0 0 14.8 2.5l1.9-1.9m0 3.6v-3.7h-3.7"/></svg><span>Orbit</span></button>
+          <button id="btn-fullscreen" type="button" title="Enter fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4v5m12-5h4v5M4 16v5h4m12-5v5h-4"/></svg><span>Expand</span></button>
+        </div>
+      </nav>
+      <div class="interaction-hint"><span class="mouse-icon" aria-hidden="true"></span><span>DRAG TO LOOK <b>·</b> SCROLL TO ZOOM</span></div>
+      <div id="loading-banner" role="status"><span class="loader" aria-hidden="true"></span><span>Preparing the room</span></div>
+      <div id="error-banner" role="alert" hidden>The room could not be loaded. Please refresh to try again.</div>
+    </main>
+  </body>
+</html>
